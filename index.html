@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineLog — Meus Filmes</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- TELA DE LOGIN -->
+  <div id="login-screen">
+    <div class="login-card">
+      <div class="login-logo">
+        <span class="logo-icon">🎬</span>
+        <h1>CineLog</h1>
+        <p class="logo-sub">Seu diário cinematográfico</p>
+      </div>
+
+      <div id="login-error" class="error-msg hidden">
+        ⚠ Usuário ou senha incorretos.
+      </div>
+
+      <div class="field-group">
+        <label for="input-user">Usuário</label>
+        <input type="text" id="input-user" placeholder="Digite seu usuário" autocomplete="off" />
+        <span class="field-error hidden" id="error-user">Campo obrigatório</span>
+      </div>
+
+      <div class="field-group">
+        <label for="input-pass">Senha</label>
+        <input type="password" id="input-pass" placeholder="Digite sua senha" />
+        <span class="field-error hidden" id="error-pass">Campo obrigatório</span>
+      </div>
+
+      <button id="btn-login" onclick="fazerLogin()">Entrar</button>
+    </div>
+  </div>
+
+  <!-- TELA PRINCIPAL -->
+  <div id="main-screen" class="hidden">
+
+    <header>
+      <div class="header-brand">
+        <span>🎬</span>
+        <span class="brand-name">CineLog</span>
+      </div>
+      <button class="btn-logout" onclick="fazerLogout()">Sair</button>
+    </header>
+
+    <main>
+      <section class="add-section">
+        <h2>Adicionar Filme</h2>
+
+        <div id="add-error" class="error-msg hidden">
+          ⚠ O nome do filme não pode ser vazio.
+        </div>
+
+        <div class="add-controls">
+          <input type="text" id="input-filme" placeholder="Ex: Interestelar (2014)" />
+          <div class="add-buttons">
+            <button class="btn-primary" onclick="adicionarNoFim()">+ Adicionar ao final</button>
+            <button class="btn-secondary" onclick="adicionarNoInicio()">+ Adicionar ao início</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="list-section">
+        <h2>Minha Lista <span id="count-badge">0</span></h2>
+        <ul id="lista-filmes"></ul>
+      </section>
+    </main>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
